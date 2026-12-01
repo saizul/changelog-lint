@@ -19,6 +19,7 @@ Changelogs rot quietly: a version lands out of order, a date is in the future, `
 - Link references for every version (optional `--require-links`)
 - `--expect-version 1.4.0` fails CI when you tag a version that has no entry
 - `notes 1.4.0` prints that version's notes for `gh release create --notes-file -`
+- `--extra-section Dependencies` for teams that use additional section names
 - Text or JSON output
 
 ## Quick start
@@ -75,7 +76,7 @@ Python 3.11+, no runtime dependencies. Wheels and an sdist are attached to each 
 - `--fix` mode that renames common typos (`Fixes` to `Fixed`)
 - Support `## 1.2.0 (2026-01-01)` heading style behind a flag
 - Warn when `[Unreleased]` has entries but the latest tag is newer
-- Configurable section names via pyproject.toml
+- Read `--extra-section` values from pyproject.toml
 - SARIF output for code scanning
 - Check that compare links point at the right tags
 - Detect bullet lines outside any section

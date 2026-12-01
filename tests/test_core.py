@@ -184,3 +184,9 @@ def test_release_notes_missing():
 def test_findings_sorted():
     out = lint(GOOD.replace("### Fixed", "### Fixes").replace("[1.1.0]", "[1.1]"), today=TODAY)
     assert [f.line for f in out] == sorted(f.line for f in out)
+
+
+def test_extra_sections():
+    text = GOOD.replace("### Fixed", "### Dependencies")
+    assert "section-name" in codes(text)
+    assert "section-name" not in codes(text, extra_sections=("Dependencies",))

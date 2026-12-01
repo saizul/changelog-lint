@@ -57,7 +57,9 @@ class _Release:
     body: list[str]
 
 
-def _parse(text: str) -> tuple[list[_Release], dict[str, str], list[Finding], bool]:
+def _parse(
+    text: str, sections: tuple[str, ...] = SECTIONS
+) -> tuple[list[_Release], dict[str, str], list[Finding], bool]:
     findings: list[Finding] = []
     releases: list[_Release] = []
     links: dict[str, str] = {}
@@ -141,10 +143,11 @@ def lint(
     today: date | None = None,
     require_links: bool = False,
     expect_version: str | None = None,
+    extra_sections: tuple[str, ...] = (),
 ) -> list[Finding]:
     """Check a changelog and return findings sorted by line."""
     today = today or date.today()
-    releases, links, findings, has_title = _parse(text)
+    releases, links, findings, has_title = _parse(text, SECTIONS + tuple(extra_sections))
     if not has_title:
         findings.append(Finding(1, "warning", "title", "missing '# Changelog' title"))
     seen: dict[str, int] = {}

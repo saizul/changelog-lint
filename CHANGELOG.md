@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Added
 
 - pre-commit hook definition (`.pre-commit-hooks.yaml`).
+- `--extra-section` option to allow additional section names.
 
 ## [0.1.0] - 2026-12-01
 

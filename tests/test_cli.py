@@ -55,3 +55,9 @@ def test_stdin(monkeypatch, capsys):
 
     monkeypatch.setattr("sys.stdin", io.StringIO(GOOD))
     assert main(["check", "-"]) == 0
+
+
+def test_extra_section_flag(tmp_path):
+    path = write(tmp_path, GOOD.replace("Added", "Dependencies"))
+    assert main(["check", path]) == 1
+    assert main(["check", path, "--extra-section", "Dependencies"]) == 0

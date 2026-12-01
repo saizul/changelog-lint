@@ -27,6 +27,12 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--require-links", action="store_true")
     c.add_argument("--expect-version", help="fail if this version has no entry (v prefix ok)")
     c.add_argument("--strict", action="store_true", help="warnings also fail")
+    c.add_argument(
+        "--extra-section",
+        action="append",
+        default=[],
+        help="allow an extra ### section name (repeatable), e.g. Dependencies",
+    )
     n = sub.add_parser("notes", help="print one version's release notes")
     n.add_argument("version")
     n.add_argument("file", nargs="?", default="CHANGELOG.md")
@@ -44,7 +50,12 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         return 0
     expect = args.expect_version.lstrip("v") if args.expect_version else None
-    findings = lint(text, require_links=args.require_links, expect_version=expect)
+    findings = lint(
+        text,
+        require_links=args.require_links,
+        expect_version=expect,
+        extra_sections=tuple(args.extra_section),
+    )
     if args.format == "json":
         print(json.dumps([f.as_dict() for f in findings], indent=2))
     else:
