@@ -109,9 +109,9 @@ def _parse(
             close_section(no)
             section, section_items = m3[1], 0
             current.body.append(raw)
-            if section not in SECTIONS:
+            if section not in sections:
                 hint = next(
-                    (s for s in SECTIONS if s.lower().startswith(section.lower()[:3])), None
+                    (s for s in sections if s.lower().startswith(section.lower()[:3])), None
                 )
                 extra = f" (did you mean '{hint}'?)" if hint else ""
                 findings.append(
