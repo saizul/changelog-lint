@@ -22,7 +22,6 @@ All four must pass; CI runs them on Python 3.11, 3.12 and 3.13. Tests never touc
 
 - `--fix` mode that renames common typos (`Fixes` to `Fixed`)
 - Support `## 1.2.0 (2026-01-01)` heading style behind a flag
-- pre-commit hook definition
 - Warn when `[Unreleased]` has entries but the latest tag is newer
 - Configurable section names via pyproject.toml
 - SARIF output for code scanning

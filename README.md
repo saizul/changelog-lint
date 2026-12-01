@@ -38,6 +38,16 @@ Exit codes: `0` clean, `1` findings at error level, `2` usage or file error.
 - run: changelog-lint check CHANGELOG.md
 ```
 
+## pre-commit
+
+```yaml
+repos:
+  - repo: https://github.com/saizul/changelog-lint
+    rev: v0.1.0
+    hooks:
+      - id: changelog-lint
+```
+
 ## Python API
 
 ```python
@@ -64,7 +74,6 @@ Python 3.11+, no runtime dependencies. Wheels and an sdist are attached to each 
 
 - `--fix` mode that renames common typos (`Fixes` to `Fixed`)
 - Support `## 1.2.0 (2026-01-01)` heading style behind a flag
-- pre-commit hook definition
 - Warn when `[Unreleased]` has entries but the latest tag is newer
 - Configurable section names via pyproject.toml
 - SARIF output for code scanning

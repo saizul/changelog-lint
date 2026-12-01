@@ -1,0 +1,7 @@
+- id: changelog-lint
+  name: changelog-lint
+  description: Lint CHANGELOG.md against Keep a Changelog and SemVer
+  entry: changelog-lint check
+  language: python
+  files: ^CHANGELOG\.md$
+  pass_filenames: true
